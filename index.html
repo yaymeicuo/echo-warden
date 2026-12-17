@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Echo Warden — The AI That Learns How You Move</title>
+<meta name="description" content="Echo Warden: collect 12 cores while an adaptive AI learns your movement habits and predicts where you will be. Original browser game by Will for the Starfield Labs Ultimate AI Game Hackathon.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <div>
+      <h1>ECHO WARDEN</h1>
+      <p class="tagline">Collect 12 cores. Outsmart an AI that learns how you move.</p>
+    </div>
+    <div class="hud" aria-live="polite">
+      <span>Score <strong id="score">0</strong></span>
+      <span>Cores <strong id="cores">0/12</strong></span>
+      <span>HP <strong id="hp">100</strong></span>
+      <span>Time <strong id="time">90</strong></span>
+      <span>Level <strong id="level">1</strong></span>
+    </div>
+  </header>
+
+  <section class="stage">
+    <canvas id="game" width="960" height="600" aria-label="Echo Warden game arena"></canvas>
+    <div id="overlay" class="overlay">
+      <h2 id="overlayTitle">The Warden is watching</h2>
+      <p id="overlayText">Every step you take trains its prediction model. It will aim traps where it thinks you are going — not where you are. Move unpredictably, dash through danger, and grab 12 cores before time runs out.</p>
+      <div class="controls-help">
+        <span><kbd>WASD</kbd>/<kbd>←↑↓→</kbd> move</span>
+        <span><kbd>Space</kbd>/<kbd>Shift</kbd> dash</span>
+        <span>Hold mouse / drag to steer</span>
+        <span><kbd>P</kbd> pause</span>
+      </div>
+      <button id="startBtn" type="button">Start run</button>
+      <label class="seed">Arena seed <input id="seedInput" value="echo-2027" maxlength="24"></label>
+    </div>
+  </section>
+
+  <section class="panels">
+    <article class="panel warden">
+      <h3>🤖 Warden model</h3>
+      <p id="wardenLine">“I have no data on you yet. Please, move.”</p>
+      <div class="meter"><span id="confidenceBar"></span></div>
+      <p class="small">Prediction confidence <strong id="confidence">0%</strong> · Learned bias <strong id="bias">none yet</strong> · Traps predicted <strong id="traps">0</strong></p>
+    </article>
+    <article class="panel">
+      <h3>How the AI works</h3>
+      <p class="small">A first-order Markov model records your direction changes, blended with velocity and zone preference. The Warden extrapolates your likely position ~0.8s ahead and telegraphs a blast there. Change direction after the telegraph to make it miss — then it learns that, too.</p>
+      <div class="row">
+        <button id="pauseBtn" type="button">Pause</button>
+        <button id="restartBtn" type="button">Restart</button>
+        <button id="soundBtn" type="button">Sound: on</button>
+      </div>
+    </article>
+  </section>
+  <footer>Echo Warden by Will (solo entry, China) — original game built for the Starfield Labs Ultimate AI Game Hackathon. No external assets; all art is drawn in code, all sound is synthesised.</footer>
+</main>
+<script src="ai.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
